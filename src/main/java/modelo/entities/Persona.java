@@ -5,7 +5,10 @@ public class Persona {
 	private String nombre;
 	private String cedula;
 	private int edad;
-	
+
+	public Persona() {
+	}
+
 	public Persona(Integer id, String nombre, String cedula, int edad) {
 		super();
 		this.id = id;

@@ -1,12 +1,13 @@
 package modelo.dao;
 
+import java.util.ArrayList;
 import java.util.List;
 import modelo.entities.*;
 
 public class PersonaDAO {
-	
-	private static List<Persona> personas;
-	
+
+	private static List<Persona> personas = new ArrayList<>();
+
 	public void create(Persona p) {
 		personas.add(p);
 	}
@@ -24,11 +25,7 @@ public class PersonaDAO {
 	}
 	
 	public void delete(int id) {
-		for (int i = 0; i < personas.size(); i++) {
-			if(personas.get(i).getId() == id) {
-				personas.remove(i);
-			}
-		}
+		personas.removeIf(p -> p != null && p.getId() != null && p.getId() == id);
 	}
 	
 	public Persona getByCedula(String cedula) {
@@ -42,9 +39,9 @@ public class PersonaDAO {
 	}
 	
 	public List<Persona> getAll(){
-		if(personas == null) {
-			personas.add(new Persona(1, "Andres", "1600121515", 32));
-			personas.add(new Persona(2, "Ruben",  "1500895623", 21));
+		if(personas.isEmpty()) {
+			personas.add(new Persona(1, "Alisson", "1600864845", 21));
+			personas.add(new Persona(2, "Ernesto", "1600217143", 53));
 		}
 
 		return personas;
